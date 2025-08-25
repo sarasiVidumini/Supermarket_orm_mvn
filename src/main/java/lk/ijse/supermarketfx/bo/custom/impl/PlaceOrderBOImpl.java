@@ -15,12 +15,10 @@ import lk.ijse.supermarketfx.entity.Customer;
 import lk.ijse.supermarketfx.entity.Item;
 import lk.ijse.supermarketfx.entity.Order;
 import lk.ijse.supermarketfx.entity.OrderDetail;
-import lk.ijse.supermarketfx.util.CrudUtil;
 
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -54,7 +52,7 @@ public class PlaceOrderBOImpl implements PlaceOrderBO {
                 throw new NotFoundException("Customer not found");
             }
 
-            Order order = new Order();
+            Order order = new Order(rs.getString(1), rs.getString(2), rs.getDate(3));
             order.setId(dto.getOrderId());
             order.setCustomerId(dto.getCustomerId());
             order.setOrderDate(dto.getDate());

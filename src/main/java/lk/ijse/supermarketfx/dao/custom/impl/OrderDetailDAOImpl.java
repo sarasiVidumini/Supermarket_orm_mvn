@@ -34,8 +34,8 @@ public class OrderDetailDAOImpl implements OrderDetailsDAO {
     public boolean save(OrderDetail orderDetail) throws SQLException {
         return SQLUtil.execute(
                 "insert into order_details values (?,?,?,?)",
-                orderDetail.getOrderId(),
-                orderDetail.getItemId(),
+                orderDetail.getOrder().getId(),
+                orderDetail.getItem().getId(),
                 orderDetail.getQuantity(),
                 orderDetail.getPrice()
         );
